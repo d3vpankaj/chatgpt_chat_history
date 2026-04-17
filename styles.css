@@ -1,0 +1,209 @@
+/* ============================================================
+   ChatGPT History Marker — injected stylesheet
+   ============================================================ */
+
+/* ── Panel ──────────────────────────────────────────────────── */
+#chm-panel {
+  --chm-bg:        #111827;
+  --chm-border:    #1f2d47;
+  --chm-header-bg: #0d1b2e;
+  --chm-accent:    #7c3aed;
+  --chm-text:      #d1d5db;
+  --chm-muted:     #6b7280;
+  --chm-user-bg:   #1e3a5f;
+  --chm-user-fg:   #93c5fd;
+  --chm-ai-bg:     #064e3b;
+  --chm-ai-fg:     #6ee7b7;
+  --chm-radius:    12px;
+  --chm-panel-w:   230px;
+
+  position:   fixed;
+  top:        72px;
+  right:      0;
+  width:      var(--chm-panel-w);
+  max-height: calc(100vh - 90px);
+  background: var(--chm-bg);
+  border:     1px solid var(--chm-border);
+  border-right: none;
+  border-radius: var(--chm-radius) 0 0 var(--chm-radius);
+  box-shadow: -4px 4px 24px rgba(0, 0, 0, 0.45);
+  z-index:    2147483640;
+  display:    flex;
+  flex-direction: column;
+  overflow:   hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size:  13px;
+  color:      var(--chm-text);
+
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity   0.3s ease;
+}
+
+#chm-panel.chm-hidden {
+  transform: translateX(var(--chm-panel-w));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.chm-header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         10px 12px;
+  background:      var(--chm-header-bg);
+  border-bottom:   1px solid var(--chm-border);
+  flex-shrink:     0;
+}
+
+.chm-header-left {
+  display:     flex;
+  align-items: center;
+  gap:         7px;
+}
+
+.chm-icon {
+  width:  15px;
+  height: 15px;
+  color:  var(--chm-accent);
+  flex-shrink: 0;
+}
+
+.chm-title {
+  font-size:   13px;
+  font-weight: 600;
+  color:       #a78bfa;
+  letter-spacing: 0.02em;
+}
+
+.chm-badge {
+  background:  var(--chm-accent);
+  color:       #fff;
+  font-size:   11px;
+  font-weight: 700;
+  padding:     2px 7px;
+  border-radius: 20px;
+  min-width:   22px;
+  text-align:  center;
+  line-height: 1.6;
+}
+
+/* ── Scrollable list ─────────────────────────────────────────── */
+.chm-list {
+  overflow-y: auto;
+  flex:       1;
+  padding:    4px 0;
+}
+
+.chm-list::-webkit-scrollbar        { width: 4px; }
+.chm-list::-webkit-scrollbar-track  { background: transparent; }
+.chm-list::-webkit-scrollbar-thumb  {
+  background:    #374151;
+  border-radius: 2px;
+}
+.chm-list::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.chm-empty {
+  padding:    24px 14px;
+  color:      var(--chm-muted);
+  font-size:  12px;
+  text-align: center;
+}
+
+/* ── List item ───────────────────────────────────────────────── */
+.chm-item {
+  display:     flex;
+  align-items: flex-start;
+  gap:         8px;
+  padding:     7px 10px;
+  cursor:      pointer;
+  border-left: 3px solid transparent;
+  transition:  background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.chm-item:hover {
+  background: rgba(124, 58, 237, 0.1);
+}
+
+.chm-user:hover { border-left-color: var(--chm-user-fg); }
+
+/* Number circle */
+.chm-num {
+  flex-shrink:    0;
+  width:          22px;
+  height:         22px;
+  border-radius:  50%;
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  font-size:      10px;
+  font-weight:    700;
+  margin-top:     1px;
+  transition:     transform 0.15s;
+}
+
+.chm-item:hover .chm-num { transform: scale(1.1); }
+
+.chm-user .chm-num { background: var(--chm-user-bg); color: var(--chm-user-fg); }
+
+/* Text body */
+.chm-body {
+  flex:      1;
+  min-width: 0;
+  display:   flex;
+  flex-direction: column;
+  gap:       2px;
+}
+
+.chm-role {
+  font-size:      10px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chm-user .chm-role { color: var(--chm-user-fg); }
+
+.chm-preview {
+  color:       var(--chm-muted);
+  font-size:   11.5px;
+  line-height: 1.45;
+  overflow:    hidden;
+  display:     -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ── Toggle button ───────────────────────────────────────────── */
+#chm-toggle {
+  position:      fixed;
+  right:         230px;         /* JS updates this on toggle */
+  top:           50%;
+  transform:     translateY(-50%);
+  z-index:       2147483641;
+
+  background:    #7c3aed;
+  color:         #fff;
+  border:        none;
+  border-radius: 8px 0 0 8px;
+  padding:       10px 7px;
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  box-shadow:    -2px 0 12px rgba(124, 58, 237, 0.45);
+
+  transition:    right 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                 background 0.2s;
+}
+
+#chm-toggle:hover  { background: #6d28d9; }
+#chm-toggle:active { background: #5b21b6; }
+
+#chm-toggle svg {
+  width:  16px;
+  height: 16px;
+  pointer-events: none;
+}
